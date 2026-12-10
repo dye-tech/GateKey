@@ -1,6 +1,6 @@
 # The development variant includes the shell and npm needed to build the SPA.
 # Use --pull when building to pick up the latest base-image security fixes.
-FROM cgr.dev/chainguard/node:latest-dev AS builder
+FROM cgr.dev/chainguard/node:latest-dev@sha256:50cc8cce65b1b573dfeb522f653fcc0838ccf91c9ff80ae8dac58e451cde48a9 AS builder
 
 WORKDIR /app
 
@@ -10,17 +10,13 @@ RUN npm ci
 COPY --chown=65532:65532 web/ ./
 RUN npm run build
 
-# Production image
-FROM cgr.dev/chainguard/nginx:latest
-
-# Preserve the existing port 80 contract, including on hosts that restrict
-# unprivileged ports. The nginx configuration drops worker privileges to nginx.
-USER 0
+# Production image (runs rootless as Chainguard nginx UID 65532 on port 8080)
+FROM cgr.dev/chainguard/nginx:latest@sha256:faf8c04a996ab78cbdb2a94afbf5ab8c7c3eeaba04a250bf6cd32ddcc4576af5
 
 COPY --from=builder /app/dist /usr/share/nginx/html
 COPY web/nginx.conf /etc/nginx/conf.d/default.conf
 
-EXPOSE 80
+EXPOSE 8080
 
-# The base image already sets /usr/sbin/nginx as its entrypoint.
+# The base image already sets /usr/sbin/nginx as its entrypoint and runs as UID 65532.
 CMD ["-g", "daemon off;"]
