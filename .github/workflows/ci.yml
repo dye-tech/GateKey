@@ -229,6 +229,7 @@ jobs:
           build-args: |
             BINARY=${{ matrix.image.binary }}
             RUNTIME_DEPS=${{ matrix.image.deps }}
+          pull: true
           push: false
           tags: ${{ matrix.image.tag }}
           cache-from: type=gha
@@ -249,6 +250,7 @@ jobs:
         with:
           context: .
           file: ./Dockerfile.web
+          pull: true
           push: false
           tags: gatekey-web:test
           cache-from: type=gha

@@ -14,11 +14,11 @@ GREEN='\033[0;32m'
 YELLOW='\033[1;33m'
 NC='\033[0m' # No Color
 
-# Build args - use --no-cache by default to ensure fresh builds
-BUILD_ARGS=""
+# Build args - always pull fresh Chainguard base layers; use --no-cache by default
+BUILD_ARGS="--pull"
 if [ "${NO_CACHE}" = "true" ]; then
-    BUILD_ARGS="--no-cache"
-    echo -e "${YELLOW}Building with --no-cache (set NO_CACHE=false to use cache)${NC}"
+    BUILD_ARGS="--pull --no-cache"
+    echo -e "${YELLOW}Building with --pull --no-cache (set NO_CACHE=false to use cache)${NC}"
 fi
 
 echo -e "${GREEN}Building GateKey images...${NC}"
@@ -29,12 +29,11 @@ PROJECT_ROOT="$( cd "${SCRIPT_DIR}/.." && pwd )"
 
 cd "${PROJECT_ROOT}"
 
-# Build server image (uses consolidated Dockerfile with BINARY arg)
+# Build server image (Chainguard distroless static)
 echo -e "${YELLOW}Building gatekey-server...${NC}"
 docker build ${BUILD_ARGS} -t "${REGISTRY}/${PROJECT}/gatekey-server:${VERSION}" \
     --build-arg BINARY=gatekey-server \
-    --build-arg RUNTIME_DEPS="ca-certificates tzdata" \
-    -f Dockerfile .
+    -f Dockerfile.server .
 
 # Build OpenVPN gateway image
 echo -e "${YELLOW}Building gatekey-gateway...${NC}"

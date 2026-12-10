@@ -8,7 +8,7 @@
 
 # Use --pull when building to pick up the latest base-image security fixes.
 # The Go builder includes git and a shell.
-FROM cgr.dev/chainguard/go:latest AS builder
+FROM cgr.dev/chainguard/go:latest@sha256:3995eafeb45a378b274a6ef9821751f1059f1b2d09666b7ad9f3a1f7b54671d2 AS builder
 
 ENV GOTOOLCHAIN=local
 
@@ -28,7 +28,7 @@ RUN CGO_ENABLED=0 GOOS=linux go build -tags timetzdata -ldflags="-s -w" \
     -o /app-binary ./cmd/${BINARY}
 
 # Final image — Chainguard distroless static (nonroot, ca-certificates included)
-FROM cgr.dev/chainguard/static:latest
+FROM cgr.dev/chainguard/static:latest@sha256:9616212efb30553fb3426d2ce6dc82ff0c0199b209052683a76401331b654b80
 
 WORKDIR /app
 

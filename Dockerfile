@@ -3,7 +3,7 @@
 
 # Build with Chainguard's maintained Go toolchain (git and a shell are included).
 # Use --pull when building to pick up the latest base-image security fixes.
-FROM cgr.dev/chainguard/go:latest AS builder
+FROM cgr.dev/chainguard/go:latest@sha256:3995eafeb45a378b274a6ef9821751f1059f1b2d09666b7ad9f3a1f7b54671d2 AS builder
 
 # Build with the image's patched toolchain rather than downloading another one.
 ENV GOTOOLCHAIN=local
@@ -23,7 +23,7 @@ COPY . .
 RUN CGO_ENABLED=0 GOOS=linux go build -ldflags="-s -w" -o /app-binary ./cmd/${BINARY}
 
 # Gateways and hubs need a shell and OS tools to configure VPNs and networking.
-FROM cgr.dev/chainguard/wolfi-base:latest
+FROM cgr.dev/chainguard/wolfi-base:latest@sha256:1fd3cdb8fe2043bea347fdd4be67e8191a5c4004a1325266c61ecf1ca2dc91fa
 
 # Runtime dependencies vary by binary type:
 #   server:    ca-certificates tzdata
