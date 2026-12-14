@@ -3,7 +3,7 @@
 
 # Build with Chainguard's maintained Go toolchain (git and a shell are included).
 # Use --pull when building to pick up the latest base-image security fixes.
-FROM cgr.dev/chainguard/go:latest@sha256:3995eafeb45a378b274a6ef9821751f1059f1b2d09666b7ad9f3a1f7b54671d2 AS builder
+FROM cgr.dev/chainguard/go:latest@sha256:9b26a8854902bb42d5ea3b5f1fb06825041830de0d6ef8b84f0be2edab66f8c6 AS builder
 
 # Build with the image's patched toolchain rather than downloading another one.
 ENV GOTOOLCHAIN=local
