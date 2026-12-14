@@ -1,6 +1,6 @@
 # The development variant includes the shell and npm needed to build the SPA.
 # Use --pull when building to pick up the latest base-image security fixes.
-FROM cgr.dev/chainguard/node:latest-dev@sha256:50cc8cce65b1b573dfeb522f653fcc0838ccf91c9ff80ae8dac58e451cde48a9 AS builder
+FROM cgr.dev/chainguard/node:latest-dev@sha256:bba4022cf28bf11aba10a9eba3c75a19ecfa1409fd564bba53dbdf7887cd693d AS builder
 
 WORKDIR /app
 
